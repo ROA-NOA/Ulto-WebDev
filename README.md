@@ -17,11 +17,9 @@ Each folder below is a standalone, responsive static site (HTML/CSS/JS). Open th
 | **Mockup 1 — TUSK** | [View](https://roa-noa.github.io/Ulto-WebDev/Mockup%201/) | [`Mockup 1/`](./Mockup%201/) | Northern Thai wellness; warm browns & tapestry. |
 | **Template** | [View](https://roa-noa.github.io/Ulto-WebDev/Template/) | [`Template/`](./Template/) | Base greyscale wireframe layout. |
 
-> Live links work once GitHub Pages is enabled (Settings → Pages → Deploy from a branch → `main` / root). The folder links work on GitHub right now.
-
 ## Running locally
 
-Any mockup is plain static files — open its `index.html` directly, or serve the repo root:
+Again, the mockups are plain static files — open its `index.html` directly, or serve the repo root:
 
 ```bash
 python3 -m http.server 8000
