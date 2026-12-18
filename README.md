@@ -17,6 +17,24 @@ Each folder below is a standalone, responsive static site (HTML/CSS/JS). Open th
 | **Mockup 1 — TUSK** | [View](https://roa-noa.github.io/Ulto-WebDev/Mockup%201/) | [`Mockup 1/`](./Mockup%201/) | Northern Thai wellness; warm browns & tapestry. |
 | **Template** | [View](https://roa-noa.github.io/Ulto-WebDev/Template/) | [`Template/`](./Template/) | Base greyscale wireframe layout. |
 
+## The vibe behind each site
+
+**KHWAN** — Calm, tender and a little sacred. Built around the Northern Thai idea of *khwan* (your vital essence) and the ritual of calling it home, so the whole mood is restoration without judgment: you don't become someone new, you come back to yourself. Soft pink-and-blue palette, a woven background tile, and thread/loop/knot imagery for connection and wholeness. Euphoria Script titles feel handwritten and warm; the loading screen and gentle parallax make arrival feel like being welcomed in and comforted.
+
+**Mockup 4 — SÓ** — Painterly and alive, like a mural you can step into. Meant to blend Kensington Market's street-art texture with Little Portugal's colourful, close-knit warmth. Moving paint, imperfect hand-made shapes and grain keep it human and a bit odd — no one's perfectly symmetrical, and neither is this. Message stays grounding: a return to yourself, not a makeover.
+
+**Mockup 5 — Liquid Bloom** — Bright, confident and welcoming, for a brand-new downtown spot found by QR code on a phone. Bold Kensington/Little Portugal colour, a whirlpool loading animation that pulls paint into the logo, and clear, friendly offerings. Mobile-first and accessible, it should feel modern and easy while staying rooted in community and coming back to yourself.
+
+**Mockup 3 — One Foot** — Upbeat and neighbourly. Flat, poster-bright colour and chunky shapes nod to Kensington murals and block-party energy, carrying the message that we move forward together, one foot in front of another. Community-built, encouraging and unpretentious.
+
+**Mockup 3b — One Foot (night)** — The same heart after dark: a calmer, dusk-into-night mood in deep blues and purples. Painterly colour splashes and starlight drift behind the content for something dreamy and reflective — quieter and more introspective than its daytime sibling, but still warm.
+
+**Mockup 2 — Bloom** — Playful, retro and sun-warmed. Seventies-flavoured botanical swirls, a rotating six-pointed flower in the hero, and peachy coral tones give a light, joyful, feel-good spa energy — breezy and a little nostalgic.
+
+**Mockup 1 — TUSK** — Grounded and restorative, like a quiet heat room. Warm browns and burnt orange with tapestry texture evoke Northern Thai tradition and comfort — elegant, serene and spa-like, leaning calm and timeless rather than loud.
+
+**Template** — Intentionally neutral. A greyscale wireframe skeleton showing structure and layout only, so styling decisions stay unbiased before any colour or brand is applied.
+
 ## Running locally
 
 Again, the mockups are plain static files — open its `index.html` directly, or serve the repo root:
