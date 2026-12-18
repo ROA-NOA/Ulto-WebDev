@@ -1,0 +1,629 @@
+/* ===================================================================
+   TUSK — Northern Thai inspired wellness
+   Warm browns & oranges, Lanna/tapestry motifs, restorative spa feel.
+   Palette and type tokens live here; layout mirrors the base template.
+   =================================================================== */
+:root {
+  /* Warm Thai spa palette */
+  --cream: #f4ece0;        /* page background */
+  --cream-deep: #e9dcc8;   /* alt section band */
+  --brown: #3a2a1f;        /* deep espresso text / footer */
+  --brown-soft: #5c4634;   /* body text on cream */
+  --terracotta: #c8691f;   /* primary accent (buttons, links) */
+  --terracotta-dark: #a95414;
+  --plum: #3b1f2b;         /* aubergine tapestry band base */
+  --plum-deep: #2a1420;
+  --gold: #c89b5a;         /* decorative line art / accents */
+  --border: #d8c6ac;
+
+  --page-bg: var(--cream);
+  --text: var(--brown);
+  --text-muted: var(--brown-soft);
+
+  --maxw: 80rem;         /* 1280px */
+  --header-h: 4.5rem;    /* 72px */
+  --body-min: 1.13rem;   /* minimum body text size */
+
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Jost", "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%; /* 1rem = 16px; rem units scale predictably from here */
+}
+
+/* Offset in-page anchor jumps by the sticky header height so a section's
+   heading isn't hidden beneath the fixed header when navigated to. */
+:where(#about, #courses, #contact) {
+  scroll-margin-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--text);
+  background: var(--page-bg);
+  line-height: 1.6;
+  font-size: var(--body-min);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+img { max-width: 100%; display: block; }
+
+/* Eyebrow / letter-spaced label used above headings */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.9rem;
+}
+.eyebrow--center { display: block; text-align: center; }
+.eyebrow--light { color: var(--gold); }
+
+/* ===== Buttons (pill-shaped) ===== */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 1.13rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  padding: 0.8rem 2.1rem;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  border-radius: 2rem;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Solid terracotta — primary action */
+.btn-solid {
+  background: var(--terracotta);
+  color: #fff;
+  min-width: 8.75rem;
+  /* Transparent border reserves space so the hover border doesn't shift layout */
+  border: 0.0938rem solid transparent;
+  box-shadow: 0 0.5rem 1.25rem rgba(168, 84, 20, 0.28);
+}
+
+/* Outline — secondary / on dark backgrounds */
+.btn-cta {
+  background: transparent;
+  color: var(--terracotta);
+  border: 0.0938rem solid var(--terracotta);
+  min-width: 8.75rem;
+}
+
+/* Hover styling only on devices with a real hover-capable pointer, so a
+   tap on touch screens doesn't leave the button stuck in its hover state. */
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-0.125rem); }
+  .btn-solid:hover { background: var(--terracotta-dark); box-shadow: 0 0.75rem 1.5rem rgba(168, 84, 20, 0.34); }
+  .btn-cta:hover { background: var(--terracotta); color: #fff; }
+}
+
+/* ---------------------------------------------------------------
+   Desktop-only hover treatments for the four primary CTA buttons:
+   "Explore Our Services", "About TUSK", "Begin Today" (orange),
+   and "Book Now" at the foot of the page (outline on plum).
+   All grow on hover; colours swap on a 0.3s fade. Gated on a real
+   hover-capable pointer so taps on touch screens don't stick.
+   --------------------------------------------------------------- */
+@media (min-width: 48.0625rem) and (hover: hover) {
+  /* The three orange solid buttons: grow + flip fill/text */
+  .hero-btn:hover,
+  .about-copy .btn-solid:hover,
+  .courses-cta-wrap .btn-solid:hover {
+    transform: scale(1.06);
+    background: transparent;
+    color: var(--terracotta);
+    border: 0.0938rem solid var(--terracotta);
+    box-shadow: 0 0.75rem 1.5rem rgba(168, 84, 20, 0.22);
+  }
+
+  /* Bottom "Book Now": grow + white interior with plum text */
+  .cta-banner .btn-cta:hover {
+    transform: scale(1.06);
+    background: #fff;
+    color: var(--plum);
+    border-color: #fff;
+  }
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(244, 236, 224, 0.92);
+  backdrop-filter: blur(0.5rem);
+  border-bottom: 0.0625rem solid var(--border);
+  z-index: 50;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  color: var(--brown);
+  text-decoration: none;
+  padding-left: 0.35em; /* balance the wide tracking */
+}
+.site-nav { display: flex; align-items: center; gap: 2rem; }
+.site-nav a {
+  color: var(--brown-soft);
+  text-decoration: none;
+  font-size: 1.13rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+@media (hover: hover) {
+  .site-nav a:hover { color: var(--terracotta); }
+  /* Desktop: enlarge the About / Services / Contact links on hover,
+     matching the grow effect on the CTA buttons. Excludes the Book Now
+     pill (.nav-cta), which has its own hover treatment. */
+  .site-nav a:not(.nav-cta) {
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  .site-nav a:not(.nav-cta):hover { transform: scale(1.12); }
+}
+.site-nav .nav-cta { padding: 0.5rem 1.6rem; font-size: 1rem; }
+@media (hover: hover) { .site-nav .nav-cta:hover { color: #fff; } }
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 1.625rem;
+  height: 1.125rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  display: block;
+  height: 0.125rem;
+  width: 100%;
+  background: var(--brown);
+}
+
+/* ===== Hero (full-screen) ===== */
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Warm image layer behind all content (swap for a real photo) */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(120% 90% at 70% 30%, rgba(200, 105, 31, 0.25), transparent 60%),
+    linear-gradient(160deg, #6b4a32 0%, #3a2a1f 70%);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 1.5rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 1.13rem;
+}
+/* Soft dark veil so foreground text stays legible on imagery */
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(40, 25, 15, 0.55), rgba(40, 25, 15, 0.15));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0 1.5rem;
+  max-width: 48rem;
+  color: #fff;
+}
+.hero-name {
+  font-family: var(--serif);
+  font-size: 4.5rem;
+  line-height: 1.05;
+  font-weight: 600;
+  margin: 0;
+  color: #fff;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.9);
+}
+.hero-btn { margin-top: 0.75rem; }
+
+/* Down arrow pinned to the bottom of the hero, fades in after 0.4s */
+.hero-scroll {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: #fff;
+  opacity: 0;
+  animation: heroArrowIn 0.6s ease 0.4s forwards;
+}
+.hero-scroll svg { display: block; }
+
+@keyframes heroArrowIn {
+  from { opacity: 0; transform: translate(-50%, -0.375rem); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll { animation: none; opacity: 1; }
+}
+
+/* ===== About / A Sanctuary ===== */
+.about {
+  padding: 1.875rem 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+/* Faint Lanna line-art floral in the corner */
+.about::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -4rem;
+  transform: translateY(-50%);
+  width: 26rem;
+  height: 26rem;
+  background: radial-gradient(circle at center, rgba(200, 155, 90, 0.18), transparent 62%);
+  pointer-events: none;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.75rem;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.about-media {
+  background:
+    linear-gradient(150deg, #7a5536, #4a3322);
+  min-height: 24rem;
+  border-radius: 0.5rem;
+  padding: 1.125rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.13rem;
+  box-shadow: 0 1.25rem 2.5rem rgba(58, 42, 31, 0.22);
+}
+.about-copy h2 {
+  font-family: var(--serif);
+  font-size: 2.9rem;
+  line-height: 1.1;
+  font-weight: 600;
+  margin: 0 0 1.1rem;
+  color: var(--brown);
+}
+.about-copy p { color: var(--text-muted); font-size: 1.13rem; margin: 0 0 1.75rem; max-width: 30rem; }
+.about-copy .btn-solid { display: inline-block; }
+
+/* ===== Courses / Services ===== */
+.courses {
+  padding: 2.5rem 0;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cream-deep);
+}
+.courses > .container { width: 100%; }
+.courses-title {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 2.9rem;
+  font-weight: 600;
+  margin: 0 0 1.75rem;
+  color: var(--brown);
+}
+
+.carousel {
+  position: relative;
+  background: linear-gradient(150deg, #5c4330, #3a2a1f);
+  padding: 1.875rem;
+  overflow: hidden;
+  height: 40vh;
+  border-radius: 0.75rem;
+  box-shadow: 0 1.25rem 2.5rem rgba(58, 42, 31, 0.25);
+}
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0.0625rem solid rgba(200, 155, 90, 0.35);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f0e4d2;
+  font-family: var(--serif);
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--cream);
+  border: 0.0625rem solid var(--border);
+  width: 2.75rem;
+  height: 3.5rem;
+  border-radius: 0.4rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--terracotta);
+}
+.carousel-btn.prev { left: 1rem; }
+.carousel-btn.next { right: 1rem; }
+@media (hover: hover) { .carousel-btn:hover { background: var(--terracotta); color: #fff; } }
+
+.courses-blurb {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 36rem;
+  margin: 1.5rem auto;
+}
+.courses-cta-wrap { text-align: center; margin-bottom: 1rem; }
+
+/* Mobile treatment cards hidden on desktop */
+.treatment-cards { display: none; }
+
+/* ===== CTA Banner (aubergine tapestry) ===== */
+.cta-banner {
+  position: relative;
+  background: var(--plum);
+  padding: 3.4375rem 0;
+  text-align: center;
+  min-height: 45vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+}
+/* Woven tapestry pattern overlay in gold threads */
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(200, 155, 90, 0.10) 0, rgba(200, 155, 90, 0.10) 0.0625rem, transparent 0.0625rem, transparent 0.9rem),
+    repeating-linear-gradient(-45deg, rgba(200, 155, 90, 0.08) 0, rgba(200, 155, 90, 0.08) 0.0625rem, transparent 0.0625rem, transparent 0.9rem),
+    radial-gradient(circle at 15% 50%, rgba(120, 40, 70, 0.6), transparent 45%),
+    radial-gradient(circle at 85% 50%, rgba(90, 30, 55, 0.6), transparent 45%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.cta-banner .container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cta-banner-text {
+  font-family: var(--serif);
+  color: #fff;
+  font-size: 2.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.cta-banner-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.2rem;
+  max-width: 34rem;
+  margin: 0 0 0.75rem;
+}
+.cta-banner .btn-cta {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+@media (hover: hover) {
+  .cta-banner .btn-cta:hover { background: #fff; color: var(--plum); }
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  padding: 2.75rem 0;
+  background: var(--plum-deep);
+  color: rgba(255, 255, 255, 0.85);
+}
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #fff;
+}
+.footer-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+.footer-contact h3 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+  color: #fff;
+}
+.footer-contact p { margin: 0 0 0.3rem; font-size: 1.13rem; color: rgba(255, 255, 255, 0.8); }
+.footer-contact span { font-weight: 500; color: var(--gold); }
+.footer-address { font-size: 1rem !important; color: rgba(255, 255, 255, 0.6) !important; }
+
+/* =====================================================
+   Mobile layout (<= 48rem / 768px)
+   ===================================================== */
+@media (max-width: 48rem) {
+  .container { padding: 0 1.125rem; }
+
+  .nav-toggle { display: flex; }
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-bottom: 0.0625rem solid var(--border);
+    box-shadow: 0 0.5rem 0.75rem rgba(58, 42, 31, 0.15);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .site-nav.open { max-height: 31.25rem; }
+  .site-nav a { padding: 0.875rem 1.125rem; border-top: 0.0625rem solid var(--border); }
+  .site-nav .nav-cta {
+    margin: 1rem 1.125rem 1.25rem;
+    text-align: center;
+    border-top: none;
+    /* Keep the full outline visible: don't lift on hover inside the
+       overflow:hidden dropdown, which would clip the button's top edge */
+    transform: none;
+  }
+  .site-nav .nav-cta:hover { transform: none; }
+
+  /* Hero still fills the screen; scale the heading down */
+  .hero-name { font-size: 2.8rem; }
+  .hero-sub { font-size: 1.13rem; }
+  .hero-scroll { bottom: 1.25rem; }
+
+  /* About stacks: heading, text, image, CTA */
+  .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-copy { order: -1; text-align: center; }
+  .about-copy p { margin-left: auto; margin-right: auto; }
+  .about-media { min-height: 14rem; text-align: center; }
+  .about::after { display: none; }
+
+  /* Hide desktop carousel, show stacked cards */
+  .carousel,
+  .courses-blurb,
+  .courses-cta-wrap { display: none; }
+
+  .treatment-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    margin-bottom: 2.25rem;
+  }
+  .treatment-card {
+    background: linear-gradient(150deg, #5c4330, #3a2a1f);
+    padding: 1.125rem;
+    text-align: center;
+    border-radius: 0.6rem;
+    box-shadow: 0 0.75rem 1.5rem rgba(58, 42, 31, 0.22);
+    height: 35vh;
+    display: flex;
+    flex-direction: column;
+    color: #f0e4d2;
+  }
+  .treatment-media {
+    background: rgba(255, 255, 255, 0.06);
+    border: 0.0625rem solid rgba(200, 155, 90, 0.35);
+    border-radius: 0.4rem;
+    flex: 0 0 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f0e4d2;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    margin-bottom: 0.875rem;
+    overflow: hidden;
+  }
+  .treatment-card p {
+    font-size: 1.13rem;
+    color: rgba(240, 228, 210, 0.85);
+    margin: 0 0 0.875rem;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .treatment-card .btn-solid { display: block; width: 100%; flex: 0 0 auto; }
+
+  .cta-banner { padding: 2.5rem 0; }
+  .cta-banner-text {
+    font-size: 2.1rem;
+    /* Balance wrapping so lines are even rather than leaving a lone word */
+    text-wrap: balance;
+  }
+  .cta-banner-sub { font-size: 1.13rem; }
+
+  .footer-inner { flex-direction: column; gap: 1.5rem; }
+}
+
+/* =====================================================
+   Narrow phones (<= 23.4375rem / 375px)
+   Shrink the tapestry-banner heading so the main line keeps "You"
+   with it instead of orphaning the word on its own line.
+   ===================================================== */
+@media (max-width: 23.4375rem) {
+  .cta-banner-text { font-size: 1.7rem; }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOOM — Spa Pop-Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">BLOOM<span class="logo-dot">&#10045;</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#about">The Pop-Up</a>
+        <a href="#services">Treatments</a>
+        <a href="#visit">Visit</a>
+        <a href="#reserve" class="btn btn-cta nav-cta">Reserve a Spot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero (full-screen) ===== -->
+    <section class="hero">
+      <!-- Wavy retro-botanical background, sits behind all content -->
+      <div class="hero-media" aria-hidden="true"></div>
+
+      <!-- Six-pointed flower (same glyph as the logo) centred in the sun,
+           rotating slowly in place -->
+      <span class="hero-sun-flower" aria-hidden="true">&#10045;</span>
+
+      <div class="hero-content">
+        <span class="hero-kicker">A Limited-Time Spa&nbsp;Pop-Up</span>
+        <h1 class="hero-name">Bloom Into Your Best&nbsp;Self</h1>
+        <p class="hero-sub">Three days of restorative rituals, botanical skincare &amp; sun-warmed&nbsp;calm.</p>
+        <div class="hero-actions">
+          <a href="#reserve" class="btn btn-solid hero-btn">Reserve a Spot &nbsp;&rarr;</a>
+          <a href="#services" class="btn btn-outline hero-btn">See Treatments</a>
+        </div>
+      </div>
+
+      <!-- Down arrow fades in after a delay, pinned to bottom of the hero -->
+      <a href="#about" class="hero-scroll" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== About the Pop-Up ===== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-media" aria-hidden="true"></div>
+        <div class="about-copy">
+          <span class="eyebrow">The Pop-Up</span>
+          <h2>A Garden of Calm, Here for a Moment</h2>
+          <p>
+            BLOOM lands in the city for one weekend only — a sunlit sanctuary of
+            botanical treatments, hand-blended oils and slow, restorative rituals.
+            Step in, breathe out, and let the everyday fall&nbsp;away.
+          </p>
+          <ul class="about-facts">
+            <li><span>When</span> Fri&ndash;Sun, 10am&ndash;8pm</li>
+            <li><span>Where</span> The Glasshouse, 24 Marigold Lane</li>
+            <li><span>Who</span> Walk-ins &amp; reservations welcome</li>
+          </ul>
+          <a href="#reserve" class="btn btn-solid">Reserve a Spot &nbsp;&rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Treatments / Services ===== -->
+    <section class="services" id="services">
+      <div class="container">
+        <span class="eyebrow eyebrow--center">On the Menu</span>
+        <h2 class="services-title">Treatments in Full Bloom</h2>
+
+        <!-- Desktop carousel -->
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide">
+              <span class="slide-label">Signature</span>
+              <h3>Hibiscus Glow Facial</h3>
+              <p>A radiance ritual with botanical enzymes and a cooling petal&nbsp;mask.</p>
+            </div>
+            <div class="carousel-slide">
+              <span class="slide-label">Restore</span>
+              <h3>Sun-Warmed Stone Massage</h3>
+              <p>Smooth heated stones melt tension from head to&nbsp;toe.</p>
+            </div>
+            <div class="carousel-slide">
+              <span class="slide-label">Revive</span>
+              <h3>Citrus Salt Body Polish</h3>
+              <p>A zesty scrub that leaves skin soft, bright and&nbsp;glowing.</p>
+            </div>
+          </div>
+          <button class="carousel-btn prev" id="prevBtn" aria-label="Previous treatment">&#8249;</button>
+          <button class="carousel-btn next" id="nextBtn" aria-label="Next treatment">&#8250;</button>
+        </div>
+        <p class="services-blurb">
+          Every treatment uses our own botanical blends — book ahead, or
+          wander in and choose on the&nbsp;day.
+        </p>
+        <div class="services-cta-wrap">
+          <a href="#reserve" class="btn btn-solid">Reserve a Spot</a>
+        </div>
+
+        <!-- Mobile stacked treatment cards -->
+        <div class="treatment-cards">
+          <article class="treatment-card">
+            <div class="treatment-media"><span class="slide-label">Signature</span></div>
+            <h3>Hibiscus Glow Facial</h3>
+            <p>A radiance ritual with botanical enzymes and a cooling petal&nbsp;mask.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media"><span class="slide-label">Restore</span></div>
+            <h3>Sun-Warmed Stone Massage</h3>
+            <p>Smooth heated stones melt tension from head to&nbsp;toe.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media"><span class="slide-label">Revive</span></div>
+            <h3>Citrus Salt Body Polish</h3>
+            <p>A zesty scrub that leaves skin soft, bright and&nbsp;glowing.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Reserve / CTA Banner ===== -->
+    <section class="cta-banner" id="reserve">
+      <div class="container">
+        <span class="eyebrow eyebrow--light">One Weekend Only</span>
+        <span class="cta-banner-text">Reserve Your Moment to Bloom</span>
+        <p class="cta-banner-sub">
+          Spots are limited and the sun won't wait. Claim your place in the
+          garden before the weekend blooms&nbsp;away.
+        </p>
+        <a href="#" class="btn btn-cta">Reserve a Spot</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="visit">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">BLOOM<span class="logo-dot">&#10045;</span></span>
+        <p class="footer-tagline">Pop in. Slow down. Bloom.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Visit the Pop-Up</h3>
+        <p><span>When:</span> Fri&ndash;Sun, 10am&ndash;8pm</p>
+        <p><span>Where:</span> The Glasshouse, 24 Marigold Lane</p>
+        <p><span>Email:</span> hello@bloomspa.co</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

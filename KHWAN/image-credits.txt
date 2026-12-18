@@ -1,0 +1,60 @@
+KHWAN — Image & asset credits
+==============================
+
+All photographs are real (non-AI) stock images from Unsplash, used under the
+Unsplash License (free to use; attribution not legally required, but provided
+here for future reference). Each entry gives the exact image URL used in the
+site, the Unsplash source page, and the author where identifiable.
+
+PHOTOGRAPHS (used on the page)
+------------------------------
+
+1. "The Thread" (About panel) — coloured spools of thread
+   Used URL: https://images.unsplash.com/photo-1513616980187-1bacf352f715?fm=jpg&q=72&w=1200&auto=format&fit=crop
+   Source:   https://unsplash.com/photos/oAseEvtUJeA
+   Author:   Zachariah Hagy (@zachhagy) — https://unsplash.com/@zachhagy
+
+2. Ritual "The Calling" (carousel slide + mobile card) — head / scalp massage
+   Used URLs: .../photo-1706795033728-9232ef548a16?...w=1200   (carousel)
+              .../photo-1706795033728-9232ef548a16?...w=900    (mobile card)
+   Source:    https://unsplash.com/s/photos/head-spa
+   Author:    Unsplash contributor (confirm on source page)
+
+3. Ritual "The Loop" (carousel slide + mobile card) — facial skincare treatment
+   Used URLs: .../photo-1552693673-1bf958298935?...w=1200  (carousel)
+              .../photo-1552693673-1bf958298935?...w=900   (mobile card)
+   Source:    https://unsplash.com/s/photos/cosmetic-procedure
+   Author:    Unsplash contributor (confirm on source page)
+
+4. Ritual "The Embrace" (carousel slide + mobile card) — person resting during
+   a warm, restorative spa treatment
+   Used URLs: .../photo-1643684391140-c5056cfd3436?...w=1200  (carousel)
+              .../photo-1643684391140-c5056cfd3436?...w=900   (mobile card)
+   Source:    https://unsplash.com/s/photos/spa-facial
+   Author:    Unsplash contributor (confirm on source page)
+
+NOTES
+-----
+- Images are hotlinked from Unsplash's CDN (images.unsplash.com), which the
+  Unsplash License permits. To self-host, download each URL into /images and
+  update the src references in index.html.
+- None of these depict AI-generated people; all are photographs of real
+  people or real objects.
+- Carousel slides and mobile ritual cards place a brand-colour gradient wash
+  over each photo for text legibility (WCAG contrast) and on-brand tint.
+- Where an author name was not resolvable from search metadata, visit the
+  listed Source page to confirm the current photographer credit before any
+  production/print use.
+
+BRAND ASSETS (provided by client, not stock)
+--------------------------------------------
+- Khwan head logo (loop/thread mark): inline SVG from "Khwan HeadLogo.txt".
+- Khwan full logo (mark + wordmark): wordmark rendered live in Euphoria Script.
+- Background tile: 864x864 woven-shard SVG (warm-cream variant: #FEF6EF base,
+  #F8D7D8 / #F5DAE6 shards) → bg-tile.svg.
+
+FONTS (Google Fonts)
+--------------------
+- Euphoria Script — big headers / section titles
+- Montserrat Alternates — medium/small headers, buttons
+- Mulish — body copy (pairs cleanly with Montserrat Alternates; highly readable)

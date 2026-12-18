@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Liquid Bloom — a community-built spa in downtown Toronto near Kensington Market, Chinatown, Little Portugal and Little Italy. A return to yourself." />
+  <meta name="theme-color" content="#0A5B67" />
+  <title>Liquid Bloom — A Return to Yourself | Downtown Toronto Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip link (accessibility) -->
+  <a href="#hero" class="skip-link">Skip to main content</a>
+
+  <!-- =========================================================
+       Reusable SVG defs: the "Liquid Bloom" logo (5 organic petals)
+       Each petal is targeted by the loading whirlpool animation.
+       ========================================================= -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <!-- One organic petal shape, reused + rotated to form the bloom -->
+      <g id="lb-petal">
+        <path d="M0 -18
+                 C 22 -26 40 -10 34 12
+                 C 30 28 10 34 -2 26
+                 C -14 18 -16 -2 0 -18 Z"/>
+      </g>
+      <symbol id="liquid-bloom" viewBox="-60 -60 120 120">
+        <!-- white "liquid" gaps come from the cream page behind the petals -->
+        <g class="lb-bloom">
+          <use href="#lb-petal" class="lb-p lb-p1" fill="#F5517C" transform="rotate(0)   translate(0 -20)"/>
+          <use href="#lb-petal" class="lb-p lb-p2" fill="#FCB791" transform="rotate(72)  translate(0 -20)"/>
+          <use href="#lb-petal" class="lb-p lb-p3" fill="#FD7733" transform="rotate(144) translate(0 -20)"/>
+          <use href="#lb-petal" class="lb-p lb-p4" fill="#0A5B67" transform="rotate(216) translate(0 -20)"/>
+          <use href="#lb-petal" class="lb-p lb-p5" fill="#F8DAB6" transform="rotate(288) translate(0 -20)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       1. LOADING SCREEN — paint globs spiral into the logo
+       ========================================================= -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading Liquid Bloom">
+    <div class="loader__stage">
+      <!-- paint globs that get pulled into the whirlpool -->
+      <span class="glob glob--1"></span>
+      <span class="glob glob--2"></span>
+      <span class="glob glob--3"></span>
+      <span class="glob glob--4"></span>
+      <span class="glob glob--5"></span>
+      <span class="glob glob--6"></span>
+      <!-- the formed logo -->
+      <svg class="loader__logo" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#liquid-bloom"></use></svg>
+    </div>
+    <span class="loader__word">liquid bloom</span>
+    <span class="visually-hidden">Loading, please wait.</span>
+  </div>
+
+  <!-- =========================================================
+       SITE HEADER (sticky)
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#hero" class="brand" aria-label="Liquid Bloom home">
+        <svg class="brand__mark" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#liquid-bloom"></use></svg>
+        <span class="brand__word">liquid bloom</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#story">Our Story</a>
+        <a href="#offerings">Offerings</a>
+        <a href="#visit">Visit</a>
+        <a href="#offerings" class="btn btn--cta nav-cta">Book a Ritual</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page content fades in after the loader -->
+  <main class="page" id="page">
+
+    <!-- ========== 2a. HERO ========== -->
+    <section class="section hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__art" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span>
+        <span class="blob b3"></span><span class="blob b4"></span>
+      </div>
+      <div class="wrap card card--hero reveal">
+        <p class="eyebrow">Now blooming · Downtown Toronto</p>
+        <h1 class="hero__title" id="hero-title">liquid<br>bloom</h1>
+        <p class="lead">
+          A community-built spa between Kensington Market, Chinatown, Little
+          Portugal and Little Italy. Come back to the version of you that you
+          thought you had lost.
+        </p>
+        <div class="hero__media">
+          <img
+            src="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?fm=jpg&q=70&w=1600&auto=format&fit=crop"
+            alt="A person relaxing while receiving a gentle facial massage at a spa"
+            loading="eager" width="1600" height="900" />
+        </div>
+        <div class="cta-row">
+          <a href="#story" class="btn btn--primary">Begin your return &nbsp;&darr;</a>
+          <a href="#offerings" class="btn btn--ghost">See the offerings</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2b. OUR STORY ========== -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="wrap card card--split reveal">
+        <div class="card__media">
+          <img
+            src="https://images.unsplash.com/photo-1706795033728-9232ef548a16?fm=jpg&q=70&w=1200&auto=format&fit=crop"
+            alt="A person receiving a soothing head and scalp massage during a spa treatment"
+            loading="lazy" width="1200" height="1500" />
+        </div>
+        <div class="card__body">
+          <p class="eyebrow">Our Story</p>
+          <h2 class="section__title" id="story-title">community-brewed, &amp; built to&nbsp;last</h2>
+          <p>
+            Built slowly, and together — neighbours, local healers and makers
+            turned a quiet storefront into a place to&nbsp;breathe.
+          </p>
+          <p>
+            We're not here to change you. Our philosophy is a return to
+            yourself: shedding the week until the person underneath can
+            bloom&nbsp;again.
+          </p>
+          <a href="#offerings" class="btn btn--primary">Explore our rituals &nbsp;&rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2c. OFFERINGS ========== -->
+    <section class="section offerings" id="offerings" aria-labelledby="offerings-title">
+      <div class="wrap">
+        <div class="offerings__head reveal">
+          <p class="eyebrow">Offerings</p>
+          <h2 class="section__title" id="offerings-title">four rituals for coming&nbsp;home</h2>
+          <p class="section__intro">
+            Each ritual is led by a local practitioner. Hover a card on desktop,
+            or tap through on mobile, then book the one that calls&nbsp;you.
+          </p>
+        </div>
+
+        <ul class="cards" role="list">
+          <li>
+            <article class="offer offer--photo" tabindex="0" aria-labelledby="o1-t">
+              <div class="offer__inner">
+                <div class="offer__front">
+                  <img class="offer__photo"
+                    src="https://images.unsplash.com/photo-1552693673-1bf958298935?fm=jpg&q=70&w=900&auto=format&fit=crop"
+                    alt="A person receiving a facial skincare treatment" loading="lazy" width="900" height="900" />
+                  <span class="offer__num">01</span>
+                  <h3 class="offer__title" id="o1-t">Liquid Bloom&nbsp;Facial</h3>
+                  <p class="offer__tag">Our signature glow</p>
+                </div>
+                <div class="offer__back">
+                  <p>Botanical enzymes and a cooling petal mask to uncover the skin you already&nbsp;have.</p>
+                  <p class="offer__meta">60 min · from&nbsp;$120</p>
+                  <a href="#visit" class="btn btn--primary btn--sm">Book this ritual</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="offer offer--photo" tabindex="0" aria-labelledby="o2-t">
+              <div class="offer__inner">
+                <div class="offer__front">
+                  <img class="offer__photo"
+                    src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?fm=jpg&q=70&w=900&auto=format&fit=crop"
+                    alt="A person receiving a warm hot-stone massage at a spa" loading="lazy" width="900" height="900" />
+                  <span class="offer__num">02</span>
+                  <h3 class="offer__title" id="o2-t">Warm Stone&nbsp;Soak</h3>
+                  <p class="offer__tag">Melt the week away</p>
+                </div>
+                <div class="offer__back">
+                  <p>A slow, mineral soak and heated stones that loosen every knot you came in&nbsp;with.</p>
+                  <p class="offer__meta">75 min · from&nbsp;$150</p>
+                  <a href="#visit" class="btn btn--primary btn--sm">Book this ritual</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="offer offer--photo" tabindex="0" aria-labelledby="o3-t">
+              <div class="offer__inner">
+                <div class="offer__front">
+                  <img class="offer__photo"
+                    src="https://images.unsplash.com/photo-1761718210089-ba3bb5ccb54f?fm=jpg&q=70&w=900&auto=format&fit=crop"
+                    alt="A person receiving a relaxing facial treatment at a spa" loading="lazy" width="900" height="900" />
+                  <span class="offer__num">03</span>
+                  <h3 class="offer__title" id="o3-t">Neighbourhood&nbsp;Massage</h3>
+                  <p class="offer__tag">Hands that know the block</p>
+                </div>
+                <div class="offer__back">
+                  <p>Deep, grounding bodywork from practitioners who live and work right&nbsp;here.</p>
+                  <p class="offer__meta">60 min · from&nbsp;$135</p>
+                  <a href="#visit" class="btn btn--primary btn--sm">Book this ritual</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="offer offer--photo" tabindex="0" aria-labelledby="o4-t">
+              <div class="offer__inner">
+                <div class="offer__front">
+                  <img class="offer__photo"
+                    src="https://images.unsplash.com/photo-1488345979593-09db0f85545f?fm=jpg&q=70&w=900&auto=format&fit=crop"
+                    alt="A person resting calmly in water during a serene wellness session" loading="lazy" width="900" height="900" />
+                  <span class="offer__num">04</span>
+                  <h3 class="offer__title" id="o4-t">Courtyard Sound&nbsp;Bath</h3>
+                  <p class="offer__tag">Quiet the noise</p>
+                </div>
+                <div class="offer__back">
+                  <p>Warm tones under the arches to settle the mind and bring you back to&nbsp;yourself.</p>
+                  <p class="offer__meta">45 min · from&nbsp;$90</p>
+                  <a href="#visit" class="btn btn--primary btn--sm">Book this ritual</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <div class="offerings__cta reveal">
+          <a href="#visit" class="btn btn--primary">Find your ritual &nbsp;&rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. FOOTER ========== -->
+    <footer class="section site-footer" id="visit" aria-labelledby="footer-title">
+      <div class="wrap card card--footer reveal">
+        <div class="footer__brand">
+          <svg class="footer__mark" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#liquid-bloom"></use></svg>
+          <span class="footer__word">liquid bloom</span>
+          <p class="footer__tagline">A return to yourself.</p>
+        </div>
+
+        <div class="footer__cols">
+          <div class="footer__col">
+            <h2 class="footer__h" id="footer-title">Visit us</h2>
+            <address>
+              148 Augusta Avenue<br>
+              Kensington Market<br>
+              Toronto, ON M5T&nbsp;2L4
+            </address>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__h">Hours</h2>
+            <ul class="footer__list" role="list">
+              <li><span>Mon&ndash;Fri</span> 10am&ndash;8pm</li>
+              <li><span>Saturday</span> 9am&ndash;9pm</li>
+              <li><span>Sunday</span> 10am&ndash;6pm</li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h2 class="footer__h">Get in touch</h2>
+            <ul class="footer__list" role="list">
+              <li><a href="tel:+14165550199">(416)&nbsp;555&ndash;0199</a></li>
+              <li><a href="mailto:hello@liquidbloom.ca">hello@liquidbloom.ca</a></li>
+            </ul>
+            <a href="mailto:hello@liquidbloom.ca" class="btn btn--cta">Book a ritual</a>
+          </div>
+        </div>
+
+        <p class="footer__legal">© 2026 Liquid Bloom · Built with the&nbsp;neighbourhood.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

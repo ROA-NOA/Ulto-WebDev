@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Foot — A Kensington Market Spa Pop-Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sankofa+Display&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reusable "One Foot" logo mark: a bold vertical bar descending from
+       the top, flaring at the base into a central upward arrowhead, flanked
+       by three rounded figures (a community stepping forward,
+       "one foot in front of another"). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="onefoot-mark" viewBox="0 0 400 420">
+      <path d="M170 6
+               L230 6
+               L230 196
+               L300 236
+               L238 248
+               L212 210
+               L212 230
+               L200 214
+               L188 230
+               L188 210
+               L162 248
+               L100 236
+               L170 196
+               Z"
+            fill="var(--logo-stem)" stroke="var(--logo-ink)" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="104" cy="300" r="30" fill="var(--logo-fig-1)" stroke="var(--logo-ink)" stroke-width="7"/>
+      <path d="M104 334 C 150 334 150 392 104 392 C 58 392 58 334 104 334 Z"
+            fill="var(--logo-fig-1)" stroke="var(--logo-ink)" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="296" cy="300" r="30" fill="var(--logo-fig-2)" stroke="var(--logo-ink)" stroke-width="7"/>
+      <path d="M296 334 C 342 334 342 392 296 392 C 250 392 250 334 296 334 Z"
+            fill="var(--logo-fig-2)" stroke="var(--logo-ink)" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="200" cy="322" r="30" fill="var(--logo-fig-3)" stroke="var(--logo-ink)" stroke-width="7"/>
+      <path d="M200 356 C 246 356 246 414 200 414 C 154 414 154 356 200 356 Z"
+            fill="var(--logo-fig-3)" stroke="var(--logo-ink)" stroke-width="7" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <svg class="logo-mark" aria-hidden="true"><use href="#onefoot-mark"></use></svg>
+        <span class="logo-word">One&nbsp;Foot</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#about">The Pop-Up</a>
+        <a href="#services">Rituals</a>
+        <a href="#visit">Visit</a>
+        <a href="#reserve" class="btn btn-cta nav-cta">Save Your Spot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero (full-screen, parallax art layers) ===== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="orb orb--violet" data-parallax="0.12"></span>
+        <span class="orb orb--blue" data-parallax="0.22"></span>
+        <span class="orb orb--gold" data-parallax="-0.16"></span>
+        <span class="orb orb--magenta" data-parallax="0.28"></span>
+        <span class="orb orb--teal" data-parallax="-0.1"></span>
+        <span class="hero-hills" data-parallax="-0.08"></span>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-kicker">A Kensington&nbsp;Market Spa&nbsp;Pop-Up</span>
+        <h1 class="hero-name">One Foot in Front of&nbsp;Another</h1>
+        <p class="hero-sub">However the week has worn you down, we move forward the same way — one step at a time. A weekend of restorative rituals and neighbourhood warmth in the heart of Kensington&nbsp;Market.</p>
+        <div class="hero-actions">
+          <a href="#reserve" class="btn btn-solid hero-btn">Save Your Spot &nbsp;&rarr;</a>
+          <a href="#services" class="btn btn-outline hero-btn">Explore Rituals</a>
+        </div>
+      </div>
+
+      <a href="#about" class="hero-scroll" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== About the Pop-Up ===== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-media" aria-hidden="true">
+          <span class="about-orb" data-parallax="0.1"></span>
+          <span class="art-tag">Painted by the neighbourhood</span>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">The Pop-Up</span>
+          <h2>One Step at a&nbsp;Time</h2>
+          <p>
+            For one weekend, a hidden courtyard off Augusta Avenue becomes a
+            sanctuary. Between the muralled walls and vintage storefronts,
+            One Foot gathers local healers, makers and neighbours to help you
+            slow down and find your footing&nbsp;again.
+          </p>
+          <p>
+            No matter where you're starting from, you move forward the same way
+            everyone does — one foot in front of&nbsp;another.
+          </p>
+          <ul class="about-facts">
+            <li><span>When</span> Fri&ndash;Sun, 10am&ndash;8pm</li>
+            <li><span>Where</span> Courtyard off Augusta Ave, Kensington&nbsp;Market</li>
+            <li><span>Who</span> Neighbours, visitors &amp; drop-ins&nbsp;welcome</li>
+          </ul>
+          <a href="#reserve" class="btn btn-solid">Save Your Spot &nbsp;&rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Parallax quote band ===== -->
+    <section class="quote-band" aria-label="A moment to breathe">
+      <div class="quote-band__bg" aria-hidden="true"></div>
+      <blockquote class="quote">
+        <p>&ldquo;Slow is still forward.&rdquo;</p>
+        <cite>— a reminder, in the garden</cite>
+      </blockquote>
+    </section>
+
+    <!-- ===== Rituals / Services ===== -->
+    <section class="services" id="services">
+      <div class="container">
+        <span class="eyebrow eyebrow--center">On the Menu</span>
+        <h2 class="services-title">Small Steps, Shared&nbsp;Together</h2>
+
+        <!-- Desktop carousel -->
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide slide--clay">
+              <span class="slide-label">Gather</span>
+              <h3>Communal Tea&nbsp;Circle</h3>
+              <p>Shared herbal blends and quiet conversation to open the&nbsp;day.</p>
+            </div>
+            <div class="carousel-slide slide--sage">
+              <span class="slide-label">Restore</span>
+              <h3>Market Botanical&nbsp;Facial</h3>
+              <p>Fresh-pressed produce and local honey for a true neighbourhood&nbsp;glow.</p>
+            </div>
+            <div class="carousel-slide slide--plum">
+              <span class="slide-label">Release</span>
+              <h3>Mural-Side Sound&nbsp;Bath</h3>
+              <p>Warm tones beneath the murals to melt the week&nbsp;away.</p>
+            </div>
+          </div>
+          <button class="carousel-btn prev" id="prevBtn" aria-label="Previous ritual">&#8249;</button>
+          <button class="carousel-btn next" id="nextBtn" aria-label="Next ritual">&#8250;</button>
+        </div>
+        <p class="services-blurb">
+          Every ritual is led by a Kensington local — book ahead, or simply
+          wander in and join&nbsp;us.
+        </p>
+        <div class="services-cta-wrap">
+          <a href="#reserve" class="btn btn-solid">Save Your Spot</a>
+        </div>
+
+        <!-- Mobile stacked ritual cards -->
+        <div class="treatment-cards">
+          <article class="treatment-card">
+            <div class="treatment-media media--clay"><span class="slide-label">Gather</span></div>
+            <h3>Communal Tea&nbsp;Circle</h3>
+            <p>Shared herbal blends and quiet conversation to open the&nbsp;day.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media media--sage"><span class="slide-label">Restore</span></div>
+            <h3>Market Botanical&nbsp;Facial</h3>
+            <p>Fresh-pressed produce and local honey for a true neighbourhood&nbsp;glow.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media media--plum"><span class="slide-label">Release</span></div>
+            <h3>Mural-Side Sound&nbsp;Bath</h3>
+            <p>Warm tones beneath the murals to melt the week&nbsp;away.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Reserve / CTA Banner (parallax dusk) ===== -->
+    <section class="cta-banner" id="reserve">
+      <div class="cta-banner__bg" aria-hidden="true"></div>
+      <div class="cta-banner__orb" data-parallax="0.15" aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow eyebrow--light">One Weekend Only</span>
+        <span class="cta-banner-text">Take the First&nbsp;Step</span>
+        <p class="cta-banner-sub">
+          Spaces are small and the courtyard fills fast. Save your spot and
+          take that first step forward with&nbsp;us.
+        </p>
+        <a href="#" class="btn btn-cta">Save Your Spot</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="visit">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <svg class="logo-mark" aria-hidden="true"><use href="#onefoot-mark"></use></svg>
+          <span class="logo-word">One&nbsp;Foot</span>
+        </span>
+        <p class="footer-tagline">One foot in front of&nbsp;another.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Visit the&nbsp;Pop-Up</h3>
+        <p><span>When:</span> Fri&ndash;Sun, 10am&ndash;8pm</p>
+        <p><span>Where:</span> Courtyard off Augusta Ave, Kensington&nbsp;Market</p>
+        <p><span>Email:</span> hello@onefootkensington.ca</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

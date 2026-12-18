@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Therapy Practice — Mockup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Logo</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#about">We are..</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Keep in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero (full-screen) ===== -->
+    <section class="hero">
+      <!-- Background image fills the viewport, sits behind all content -->
+      <div class="hero-media">Hero Image / Gif</div>
+
+      <!-- Foreground content, layered above the image -->
+      <div class="hero-content">
+        <h1 class="hero-name">Name</h1>
+        <p class="hero-sub">Subtitle / Tagline</p>
+        <a href="#" class="btn btn-cta hero-btn">CTA</a>
+      </div>
+
+      <!-- Down arrow fades in after a delay, pinned to bottom of screen -->
+      <a href="#about" class="hero-scroll" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== We are.. ===== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-media">Therapist team and/or OWNER Flavour Image</div>
+        <div class="about-copy">
+          <h2>We are..</h2>
+          <p>
+            Lorem ipsum color sit amet, consectetur adipiscing elit. Nunc
+            suscipit tempor tincidunt. Donec non lorem dolor. In at nisl
+            fermentum, venenatis ex ac, luctus tortor.
+          </p>
+          <a href="#" class="btn btn-solid">CTA</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Courses ===== -->
+    <section class="courses" id="courses">
+      <div class="container">
+        <h2 class="courses-title">Courses</h2>
+
+        <!-- Desktop carousel -->
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide">Image Carousel — Slide 1</div>
+            <div class="carousel-slide">Image Carousel — Slide 2</div>
+            <div class="carousel-slide">Image Carousel — Slide 3</div>
+          </div>
+          <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">&#8249;</button>
+          <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">&#8250;</button>
+        </div>
+        <p class="courses-blurb">
+          Lorem ipsum color sit amet, consectetur adipiscing elit. Nunc suscipit
+          tempor tincidunt fermentum.
+        </p>
+        <div class="courses-cta-wrap">
+          <a href="#" class="btn btn-solid">CTA</a>
+        </div>
+
+        <!-- Mobile stacked treatment cards -->
+        <div class="treatment-cards">
+          <article class="treatment-card">
+            <div class="treatment-media">Treatment Splash Img</div>
+            <p>Lorem ipsum color sit amet, consectetur adipiscing elit. Nunc suscipit tempor tincidunt lorem.</p>
+            <a href="#" class="btn btn-solid">CTA</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media">Treatment Splash Img</div>
+            <p>Lorem ipsum color sit amet, consectetur adipiscing elit. Nunc suscipit tempor tincidunt lorem.</p>
+            <a href="#" class="btn btn-solid">CTA</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media">Treatment Splash Img</div>
+            <p>Lorem ipsum color sit amet, consectetur adipiscing elit. Nunc suscipit tempor tincidunt lorem.</p>
+            <a href="#" class="btn btn-solid">CTA</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA Banner ===== -->
+    <section class="cta-banner">
+      <div class="container">
+        <span class="cta-banner-text">CTA BANNER (With Flavour Image)</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <h3>Keep in Touch</h3>
+      <div class="footer-contact">
+        <p><span>Email:</span> hello@example.com</p>
+        <p><span>Phone:</span> +00 000 000 000</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

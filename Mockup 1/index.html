@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUSK — Northern Thai Inspired Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">TUSK</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#about">About</a>
+        <a href="#courses">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="btn btn-cta nav-cta">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero (full-screen) ===== -->
+    <section class="hero">
+      <!-- Background image fills the viewport, sits behind all content -->
+      <div class="hero-media">Hero Image / Gif</div>
+
+      <!-- Foreground content, layered above the image -->
+      <div class="hero-content">
+        <h1 class="hero-name">Return to Yourself</h1>
+        <p class="hero-sub">Northern Thai inspired wellness in the heart of Toronto</p>
+        <a href="#" class="btn btn-solid hero-btn">Explore Our Services &nbsp;&rarr;</a>
+      </div>
+
+      <!-- Down arrow fades in after a delay, pinned to bottom of the hero -->
+      <a href="#about" class="hero-scroll" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== We are.. / A Sanctuary ===== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-media">Therapist team and/or OWNER Flavour Image</div>
+        <div class="about-copy">
+          <span class="eyebrow">Inspired by Lanna</span>
+          <h2>A Sanctuary for Your Wellbeing</h2>
+          <p>
+            Rooted in Northern Thai traditions and brought to life in Toronto,
+            TUSK is a place to rest, restore and reconnect. A holistic approach
+            to wellness, designed for modern life.
+          </p>
+          <a href="#" class="btn btn-solid">About TUSK &nbsp;&rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Courses / Services ===== -->
+    <section class="courses" id="courses">
+      <div class="container">
+        <span class="eyebrow eyebrow--center">Your Wellness Journey</span>
+        <h2 class="courses-title">Care for Every Season of You</h2>
+
+        <!-- Desktop carousel -->
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide">Massage &amp; Bodywork</div>
+            <div class="carousel-slide">Facial Treatments</div>
+            <div class="carousel-slide">Mind &amp; Movement</div>
+          </div>
+          <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">&#8249;</button>
+          <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">&#8250;</button>
+        </div>
+        <p class="courses-blurb">
+          From daily stress to life's biggest transitions, TUSK is here to
+          support your wellbeing — at every stage.
+        </p>
+        <div class="courses-cta-wrap">
+          <a href="#" class="btn btn-solid">Begin Today</a>
+        </div>
+
+        <!-- Mobile stacked treatment cards -->
+        <div class="treatment-cards">
+          <article class="treatment-card">
+            <div class="treatment-media">Massage &amp; Bodywork</div>
+            <p>Restorative therapies to ease tension and bring your body back into balance.</p>
+            <a href="#" class="btn btn-solid">Explore</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media">Facial Treatments</div>
+            <p>Nourishing rituals drawing on botanical traditions for a natural glow.</p>
+            <a href="#" class="btn btn-solid">Explore</a>
+          </article>
+          <article class="treatment-card">
+            <div class="treatment-media">Mind &amp; Movement</div>
+            <p>Gentle practices to quiet the mind and restore your inner calm.</p>
+            <a href="#" class="btn btn-solid">Explore</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA Banner (tapestry) ===== -->
+    <section class="cta-banner">
+      <div class="container">
+        <span class="eyebrow eyebrow--light">Reach Out</span>
+        <span class="cta-banner-text">Care for Every Season of You</span>
+        <p class="cta-banner-sub">
+          From daily stress to life's biggest transitions, TUSK is here to
+          support your wellbeing — at every stage.
+        </p>
+        <a href="#" class="btn btn-cta">Book Now</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">TUSK</span>
+        <p class="footer-tagline">Wellness. Rooted in Tradition.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Keep in Touch</h3>
+        <p><span>Email:</span> hello@tuskspa.ca</p>
+        <p><span>Phone:</span> +1 000 000 0000</p>
+        <p class="footer-address">783 Dundas St W, Toronto, ON</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+LIQUID BLOOM — Image credits
+=============================
+
+All photographs are real (non-AI) stock images from Unsplash, used under the
+Unsplash License (free to use, no attribution legally required, but credited
+here per project requirement). Each entry lists the exact image URL used in
+the site (index.html) and the Unsplash search/source page it came from.
+
+Loaded directly in the page (hotlinked) — exact image URLs:
+
+1. Hero background / "person receiving care" — facial massage
+   https://images.unsplash.com/photo-1643684391140-c5056cfd3436?fm=jpg&q=70&w=1600&auto=format&fit=crop
+   Source page: https://unsplash.com/s/photos/spa-facial
+
+2. Our Story image — woman receiving a facial/head-spa massage
+   https://images.unsplash.com/photo-1706795033728-9232ef548a16?fm=jpg&q=70&w=1200&auto=format&fit=crop
+   Source page: https://unsplash.com/s/photos/head-spa
+
+3. Offering: facial skincare treatment
+   https://images.unsplash.com/photo-1552693673-1bf958298935?fm=jpg&q=70&w=900&auto=format&fit=crop
+   Source page: https://unsplash.com/s/photos/cosmetic-procedure
+
+4. Offering 03 (Neighbourhood Massage): person receiving a facial treatment
+   https://images.unsplash.com/photo-1761718210089-ba3bb5ccb54f?fm=jpg&q=70&w=900&auto=format&fit=crop
+   Source page: https://unsplash.com/s/photos/facial-massage
+
+5. Offering 02 (Warm Stone Soak): person receiving a hot-stone massage
+   https://images.unsplash.com/photo-1600334129128-685c5582fd35?fm=jpg&q=70&w=900&auto=format&fit=crop
+   Source page: https://unsplash.com/s/photos/spa-treatments
+
+6. Offering 04 (Courtyard Sound Bath): person resting calmly in water
+   https://images.unsplash.com/photo-1488345979593-09db0f85545f?fm=jpg&q=70&w=900&auto=format&fit=crop
+   Source page: https://unsplash.com/s/photos/spa-treatments
+
+Notes
+-----
+- Images are hotlinked from images.unsplash.com (Unsplash's own CDN, which
+  permits hotlinking). If you prefer to self-host, download each URL above
+  into an /images folder and update the src/background-image references.
+- None of these depict AI-generated people; all are photographs of real
+  people, per the brief.
+- Fonts (Google Fonts): "Major Mono Display" (titles), "Fraunces" (display
+  serif, headings/body accents), "Plus Jakarta Sans" (body copy).

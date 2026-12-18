@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SÓ — A Dundas Street Spa Pop-Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Logo mark: a plaster archway (nod to the space) framing a seed/sprout
+       — returning inward to your own roots. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="so-mark" viewBox="0 0 100 100">
+      <path d="M12 94 V48 a38 38 0 0 1 76 0 V94" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <path d="M50 86 V54" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <path d="M50 60 C 38 60 32 50 34 40 C 46 40 52 50 50 60 Z" fill="currentColor"/>
+      <path d="M50 58 C 62 58 68 48 66 38 C 54 38 48 48 50 58 Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <svg class="logo-mark" aria-hidden="true"><use href="#so-mark"></use></svg>
+        <span class="logo-word">SÓ</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#about">The Pop-Up</a>
+        <a href="#rituals">Rituals</a>
+        <a href="#visit">Visit</a>
+        <a href="#reserve" class="btn btn-cta nav-cta">Book Your Return</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero (full-screen, painterly colour wash + parallax) ===== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="splash splash--orange" data-parallax="0.14"></span>
+        <span class="splash splash--pink" data-parallax="-0.12"></span>
+        <span class="splash splash--teal" data-parallax="0.2"></span>
+        <span class="splash splash--olive" data-parallax="-0.08"></span>
+        <span class="hero-arch" data-parallax="0.05"></span>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-kicker">A Dundas&nbsp;Street Spa&nbsp;Pop-Up</span>
+        <h1 class="hero-name">Return to&nbsp;Yourself</h1>
+        <p class="hero-sub">Not a made-over you — the you that was always there. A weekend of restorative rituals in the painted, close-knit heart of Dundas&nbsp;West.</p>
+        <div class="hero-actions">
+          <a href="#reserve" class="btn btn-solid hero-btn">Book Your Return &nbsp;&rarr;</a>
+          <a href="#rituals" class="btn btn-outline hero-btn">Explore Rituals</a>
+        </div>
+      </div>
+
+      <a href="#about" class="hero-scroll" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== About the Pop-Up ===== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-media" aria-hidden="true">
+          <span class="about-arch"></span>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">The Pop-Up</span>
+          <h2>You, Already&nbsp;Whole</h2>
+          <p>
+            For one weekend, a sunlit storefront on Dundas West becomes a
+            sanctuary of plaster arches, warm stone and quiet corners —
+            somewhere to set the week down and breathe.
+          </p>
+          <p>
+            Between Kensington's painted walls and Little Portugal's open-door
+            warmth, SÓ gathers local healers and neighbours around one idea:
+            wellness isn't about becoming someone new. It's a return to&nbsp;yourself.
+          </p>
+          <ul class="about-facts">
+            <li><span>When</span> Fri&ndash;Sun, 10am&ndash;8pm</li>
+            <li><span>Where</span> A storefront on Dundas&nbsp;West, Toronto</li>
+            <li><span>Who</span> Neighbours, visitors &amp; drop-ins&nbsp;welcome</li>
+          </ul>
+          <a href="#reserve" class="btn btn-solid">Book Your Return &nbsp;&rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quote band (parallax) ===== -->
+    <section class="quote-band" aria-label="A moment to breathe">
+      <div class="quote-band__bg" aria-hidden="true"></div>
+      <blockquote class="quote">
+        <p>&ldquo;You don't have to become anyone. You just have to come&nbsp;back.&rdquo;</p>
+        <cite>— the only rule of the room</cite>
+      </blockquote>
+    </section>
+
+    <!-- ===== Rituals ===== -->
+    <section class="rituals" id="rituals">
+      <div class="container">
+        <span class="eyebrow eyebrow--center">On the Menu</span>
+        <h2 class="rituals-title">Rituals for Coming&nbsp;Home</h2>
+
+        <!-- Desktop carousel -->
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide slide--orange">
+              <span class="slide-label">Soak</span>
+              <h3>Warm Stone&nbsp;Bath</h3>
+              <p>A slow, mineral soak in the arch-lit bath to loosen the&nbsp;week.</p>
+            </div>
+            <div class="carousel-slide slide--pink">
+              <span class="slide-label">Restore</span>
+              <h3>Neighbourhood&nbsp;Facial</h3>
+              <p>Local botanicals and honest care for a true, uncovered&nbsp;glow.</p>
+            </div>
+            <div class="carousel-slide slide--teal">
+              <span class="slide-label">Release</span>
+              <h3>Courtyard Sound&nbsp;Bath</h3>
+              <p>Warm tones under the arches to quiet the mind and come&nbsp;back.</p>
+            </div>
+          </div>
+          <button class="carousel-btn prev" id="prevBtn" aria-label="Previous ritual">&#8249;</button>
+          <button class="carousel-btn next" id="nextBtn" aria-label="Next ritual">&#8250;</button>
+        </div>
+        <p class="rituals-blurb">
+          Every ritual is led by a Dundas West local — book ahead, or simply
+          wander in and join&nbsp;us.
+        </p>
+        <div class="rituals-cta-wrap">
+          <a href="#reserve" class="btn btn-solid">Book Your Return</a>
+        </div>
+
+        <!-- Mobile stacked ritual cards -->
+        <div class="ritual-cards">
+          <article class="ritual-card">
+            <div class="ritual-media media--orange"><span class="slide-label">Soak</span></div>
+            <h3>Warm Stone&nbsp;Bath</h3>
+            <p>A slow, mineral soak in the arch-lit bath to loosen the&nbsp;week.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+          <article class="ritual-card">
+            <div class="ritual-media media--pink"><span class="slide-label">Restore</span></div>
+            <h3>Neighbourhood&nbsp;Facial</h3>
+            <p>Local botanicals and honest care for a true, uncovered&nbsp;glow.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+          <article class="ritual-card">
+            <div class="ritual-media media--teal"><span class="slide-label">Release</span></div>
+            <h3>Courtyard Sound&nbsp;Bath</h3>
+            <p>Warm tones under the arches to quiet the mind and come&nbsp;back.</p>
+            <a href="#reserve" class="btn btn-solid">Book</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Reserve / CTA Banner (parallax) ===== -->
+    <section class="cta-banner" id="reserve">
+      <div class="cta-banner__bg" aria-hidden="true"></div>
+      <div class="cta-banner__splash" data-parallax="0.16" aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow eyebrow--light">One Weekend Only</span>
+        <span class="cta-banner-text">Come Back to&nbsp;You</span>
+        <p class="cta-banner-sub">
+          Spaces are small and the room fills fast. Book your return and give
+          yourself the weekend to just&nbsp;be.
+        </p>
+        <a href="#" class="btn btn-cta">Book Your Return</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" id="visit">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <svg class="logo-mark" aria-hidden="true"><use href="#so-mark"></use></svg>
+          <span class="logo-word">SÓ</span>
+        </span>
+        <p class="footer-tagline">Return to&nbsp;yourself.</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Visit the&nbsp;Pop-Up</h3>
+        <p><span>When:</span> Fri&ndash;Sun, 10am&ndash;8pm</p>
+        <p><span>Where:</span> Dundas&nbsp;West, Toronto</p>
+        <p><span>Email:</span> hello@sospa.ca</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
