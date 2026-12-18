@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NAME — Pop-Up Spa · Return to Your Vitality</title>
+<meta name="description" content="NAME is a pop-up spa built to serve the community — licensed, trusted practitioners helping you return to the vitality you once knew." />
+<meta name="theme-color" content="#0E5B67" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Mona+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     NAME — pop-up spa
+     Fonts: Major Mono Display (headings) · Mona Sans (body/UI)
+     Palette (from supplied swatches):
+     ============================================================ */
+  :root {
+    --sand:   #F7DCBA; /* light sand        */
+    --peach:  #FBB68E; /* warm peach        */
+    --orange: #FB7E33; /* NAME orange — DECORATIVE fills only (fails AA as text) */
+    --orange-text: #AE4409; /* accessible orange for text/UI on light & white-on-button (AA) */
+    --pink:   #F24E7D; /* hibiscus pink     */
+    --pink-text: #C9245A; /* accessible pink for small text if needed */
+    --teal:   #0E5B67; /* deep teal         */
+    --peach-bright: #FFD2B0; /* lighter peach for small text on teal (AA) */
+    --olive:  #5E5A30; /* olive             */
+
+    --ink:       #2A2620;          /* readable dark text on light */
+    --bg:        var(--sand);
+    --accent:    var(--orange);
+    --accent-2:  var(--pink);
+
+    --font-head: "Major Mono Display", "Courier New", monospace;
+    --font-body: "Mona Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+    --maxw: 1180px;
+    --ease: cubic-bezier(.16,.84,.44,1);
+    --radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    line-height: 1.55;
+    background-color: #FFE9CE;
+    background-image: url("assets/stone-tile.svg");
+    background-repeat: repeat;
+    background-size: 432px 432px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  /* Headings use Major Mono Display — it is lowercase-only by design.
+     Keep sizes generous; letter-spacing tightened for legibility. */
+  h1, h2, h3, .head {
+    font-family: var(--font-head);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-transform: lowercase;
+  }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(1.1rem, 5vw, 3rem); }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    text-transform: uppercase; letter-spacing: .22em;
+    font-size: .72rem; font-weight: 700; color: var(--orange-text);
+  }
+
+  /* Buttons / anything that must read clearly: Mona Sans, bold. */
+  .btn {
+    font-family: var(--font-body); font-weight: 700;
+    display: inline-flex; align-items: center; gap: .55rem;
+    background: var(--orange-text); color: #fff;
+    text-transform: uppercase; letter-spacing: .04em; font-size: .9rem;
+    padding: .85rem 1.5rem; border-radius: 999px; border: 2px solid var(--orange-text);
+    cursor: pointer;
+    transition: transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease);
+    min-height: 44px; /* touch target */
+  }
+  .btn.ghost { background: transparent; color: var(--teal); border-color: var(--teal); }
+  /* Hover enhancements live in the (hover:hover) block near the end — desktop only. */
+  .btn:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px;
+  }
+
+  /* Skip link for keyboard / screen-reader users */
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 200;
+    background: var(--teal); color: #fff; font-weight: 700;
+    padding: .7rem 1rem; border-radius: 0 0 10px 0;
+  }
+  .skip:focus { left: 0; }
+
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ===== Header ===== */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 60;
+    background: rgba(247,220,186,.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(94,90,48,.18);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; }
+  .brand img { height: 36px; width: auto; }
+  .brand .name { font-family: var(--font-head); font-size: 1.35rem; letter-spacing: .05em; color: var(--teal); }
+  .nav-links { display: none; gap: 1.5rem; font-weight: 600; font-size: .95rem; }
+
+  .nav-cta { display: flex; align-items: center; gap: .6rem; }
+  @media (min-width: 880px) { .nav-links { display: flex; } }
+
+  /* ===== Section rhythm ===== */
+  section { position: relative; }
+  .pad { padding-block: clamp(3.5rem, 9vw, 7rem); }
+
+  /* ===== Decorative wavy brand ribbon (SVG, parallax) ===== */
+  .ribbon { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  /* Full-bleed: stretch edge-to-edge with preserveAspectRatio="none" on the SVG.
+     width:100% + left:0 means it never overflows, so no horizontal scroll. */
+  .ribbon svg { position: absolute; left: 0; right: 0; width: 100%; height: 100%; opacity: .95; }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100svh; padding-top: 64px;
+    display: flex; align-items: center;
+    color: var(--ink); overflow: hidden;
+  }
+  .hero .ribbon { z-index: 0; }
+  .hero-grid { position: relative; z-index: 2; display: grid; gap: 2rem; width: 100%; }
+  .hero-logo { width: clamp(130px, 34vw, 230px); filter: drop-shadow(0 12px 30px rgba(42,38,32,.18)); }
+  .hero h1 { font-size: clamp(2.7rem, 13vw, 7rem); color: var(--teal); }
+  .hero .tagline { font-family: var(--font-body); font-size: clamp(1.05rem, 2.6vw, 1.4rem); max-width: 34ch; color: var(--ink); }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; margin-top: .4rem; }
+  .hero .meta .chip { font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--teal); display: inline-flex; gap: .4rem; align-items: center; }
+  .hero .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .6rem; }
+  @media (min-width: 880px) {
+    .hero-grid { grid-template-columns: 1.3fr .7fr; align-items: center; }
+    .hero-logo { justify-self: end; width: clamp(200px, 22vw, 320px); }
+  }
+
+  /* ===== Trust strip ===== */
+  .trust { background: var(--teal); color: var(--sand); }
+  .trust .wrap { display: grid; gap: 1.2rem; grid-template-columns: 1fr; padding-block: 2.2rem; }
+  .trust .t { display: flex; gap: .8rem; align-items: flex-start; }
+  .trust .t svg { width: 30px; height: 30px; flex: none; color: var(--peach); }
+  .trust .t h3 { font-family: var(--font-body); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 1rem; color: #fff; }
+  .trust .t p { font-size: .9rem; opacity: .9; }
+  @media (min-width: 720px) { .trust .wrap { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ===== Intro statement / Our Purpose (animated reveal) ===== */
+  .statement { text-align: center; position: relative; overflow: hidden; }
+  .statement p.lead { font-family: var(--font-body); font-size: clamp(1.4rem, 4.5vw, 2.6rem); font-weight: 500; line-height: 1.25; max-width: 24ch; margin: 1.4rem auto 0; color: var(--teal); }
+  .statement strong { color: var(--orange-text); font-weight: 800; }
+
+  /* Two "curtain" panels cover the content, then slide apart to reveal it. */
+  .statement .curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .statement .curtain span {
+    position: absolute; top: 0; bottom: 0; width: 50.5%;
+    background: linear-gradient(135deg, var(--teal), #0a4751);
+    will-change: transform;
+    transition: transform 1.1s var(--ease);
+  }
+  .statement .curtain span.left  { left: 0;  transform: translateX(0); }
+  .statement .curtain span.right { right: 0; transform: translateX(0); }
+  /* Decorative seam marker in the centre while closed */
+  .statement .curtain span.left::after,
+  .statement .curtain span.right::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,233,206,.25);
+  }
+  .statement .curtain span.left::after { right: 0; }
+  .statement .curtain span.right::after { left: 0; }
+
+  /* The inner content starts hidden; fades/rises in as the curtains open. */
+  .statement .wrap { position: relative; z-index: 2; opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease) .35s, transform .7s var(--ease) .35s; }
+
+  /* Open state (added by JS, once per load) */
+  .statement.purpose-open .curtain span.left  { transform: translateX(-101%); }
+  .statement.purpose-open .curtain span.right { transform: translateX(101%); }
+  .statement.purpose-open .wrap { opacity: 1; transform: none; }
+
+  /* ===== Horizontal scroller (treatments) — horizontal image effect ===== */
+  .rail-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+  .rail-head h2 { font-size: clamp(2rem, 7vw, 3.4rem); color: var(--teal); }
+
+  /* Bordered panel framing the carousel (does NOT span full page width) */
+  .panel {
+    background: rgba(255,233,206,.55);
+    border: 2px solid rgba(21,134,151,.35);
+    border-radius: calc(var(--radius) + 8px);
+    padding: clamp(1rem, 3vw, 1.8rem);
+    box-shadow: 0 10px 30px rgba(42,38,32,.08) inset, 0 8px 24px rgba(42,38,32,.06);
+  }
+
+  .rail-wrap { position: relative; }
+  .rail {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 82%;
+    gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity;
+    padding-bottom: .5rem; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  @media (min-width: 620px) { .rail { grid-auto-columns: 46%; } }
+  @media (min-width: 980px) { .rail { grid-auto-columns: 31%; } }
+
+  /* ===== Slider controls (arrows + dots) ===== */
+  .slider-controls {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    margin-top: 1.1rem;
+  }
+  .slider-arrow {
+    flex: none; width: 44px; height: 44px; border-radius: 999px;
+    border: 2px solid var(--teal); background: #fff; color: var(--teal);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+  }
+  .slider-arrow svg { width: 20px; height: 20px; }
+  .slider-arrow:disabled { opacity: .35; cursor: not-allowed; }
+  .slider-arrow:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .slider-dots { display: flex; gap: .5rem; align-items: center; }
+  .slider-dots button {
+    width: 11px; height: 11px; padding: 0; border-radius: 999px;
+    border: 2px solid var(--teal); background: transparent; cursor: pointer;
+    transition: background .25s var(--ease), transform .25s var(--ease);
+  }
+  .slider-dots button[aria-current="true"] { background: var(--teal); transform: scale(1.2); }
+  .slider-dots button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .card {
+    scroll-snap-align: start; position: relative; border-radius: var(--radius); overflow: hidden;
+    aspect-ratio: 3/4; background: var(--olive); color: #fff;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 1.3rem;
+    transition: transform .4s var(--ease);
+  }
+
+  .card img { position: absolute; inset: -8% 0 0 0; width: 100%; height: 116%; object-fit: cover; z-index: 0; will-change: transform; }
+  .card::after { content:""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(14,91,103,.9), rgba(14,91,103,.12) 60%, transparent); }
+  .card .tag { position: relative; z-index: 2; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; color: var(--peach-bright); }
+  .card h3 { position: relative; z-index: 2; font-family: var(--font-body); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 1.25rem; margin: .2rem 0; }
+  .card p { position: relative; z-index: 2; font-size: .9rem; opacity: .92; }
+  .rail-hint { font-size: .8rem; color: var(--olive); font-weight: 600; margin-top: .4rem; }
+
+  /* ===== The Space (full-width parallax banner) ===== */
+  .space { color: #fff; overflow: hidden; padding: 0; }
+  /* Full-bleed banner spanning the entire page width (no rounded corners / side gaps). */
+  .space-media {
+    position: relative; overflow: hidden; width: 100%;
+    min-height: 70vh; display: flex; align-items: center;
+  }
+  .space-media img { position: absolute; inset: -12% 0 0 0; width: 100%; height: 124%; object-fit: cover; z-index: 0; will-change: transform; }
+  .space-media::after { content:""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to right, rgba(14,91,103,.92), rgba(14,91,103,.55) 55%, rgba(14,91,103,.2)); }
+  /* Keep the text aligned to the page content column even though the banner is full-bleed. */
+  .space-media .inner { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) clamp(1.1rem, 5vw, 3rem); }
+  .space-media .inner > * { max-width: 48ch; }
+  .space-media h2 { font-size: clamp(2rem, 7vw, 3.6rem); }
+  .space-media p { margin-top: .8rem; font-size: 1rem; }
+
+  /* ===== Practitioners (bento-ish) ===== */
+  .team-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+  .person { background: #fff; border: 1px solid rgba(94,90,48,.14); border-radius: var(--radius); overflow: hidden; }
+  .person .ph { aspect-ratio: 4/3; position: relative; overflow: hidden; background: var(--peach); }
+  .person .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .person .body { padding: 1.2rem; }
+  .person h3 { font-family: var(--font-body); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 1.1rem; }
+  .person .role { color: var(--orange-text); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; }
+  .person p { font-size: .9rem; margin-top: .5rem; color: #4a463c; }
+  .person .creds { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+  .person .creds span { font-size: .7rem; font-weight: 700; background: var(--sand); color: var(--teal); border-radius: 999px; padding: .28rem .6rem; }
+
+  /* ===== Booking CTA band (parallax ribbon) ===== */
+  .booking { background: var(--orange); color: #fff; text-align: center; overflow: hidden; }
+  .booking .wrap { position: relative; z-index: 2; }
+  .booking h2 { font-size: clamp(2.2rem, 7vw, 4.2rem); }
+  .booking p { max-width: 42ch; margin: 1rem auto 1.6rem; font-size: 1.05rem; }
+  .booking .btn { background: var(--teal); border-color: var(--teal); }
+
+  /* ===== Footer ===== */
+  footer { background: var(--olive); color: var(--sand); }
+  .footer-top { display: grid; gap: 2rem; grid-template-columns: 1fr; padding-block: 3rem 1.5rem; }
+  @media (min-width: 720px) { .footer-top { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .footer-top .brand .name { color: var(--sand); }
+  .footer-top img.flogo { height: 46px; margin-bottom: .8rem; }
+  .foot-col .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; opacity: .7; margin-bottom: .7rem; font-weight: 700; }
+  .foot-col nav, .foot-col address { display: grid; gap: .45rem; font-style: normal; font-weight: 500; }
+
+  .footer-bottom { border-top: 1px solid rgba(247,220,186,.2); padding-block: 1.2rem; display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; font-size: .8rem; opacity: .85; }
+
+  /* ===== Reveal / transitions ===== */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-x { opacity: 0; transform: translateX(-40px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal-x.right { transform: translateX(40px); }
+  .reveal-x.in { opacity: 1; transform: none; }
+
+  /* ===== Desktop hover enhancements (only where a fine pointer can hover).
+     Base/mobile styles never depend on hover — these purely enhance. ===== */
+  @media (hover: hover) and (pointer: fine) {
+    .btn { transition: transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease); }
+    .btn:hover { transform: translateY(-2px); background: var(--teal); border-color: var(--teal); }
+    .btn.ghost:hover { background: var(--teal); color: #fff; }
+    .booking .btn:hover { background: #083e46; border-color: #083e46; }
+    .nav-links a { transition: color .25s var(--ease); }
+    .nav-links a:hover { color: var(--orange-text); }
+    .foot-col a { transition: color .25s var(--ease); }
+    .foot-col a:hover { color: var(--peach-bright); }
+    .card { transition: transform .4s var(--ease); }
+    .card:hover { transform: translateY(-4px); }
+    .card:hover img { transform: scale(1.05); }
+    .person { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+    .person:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(42,38,32,.16); }
+    .person:hover .ph img { transform: scale(1.05); }
+    .person .ph img { transition: transform .5s var(--ease); }
+    .slider-arrow:hover:not(:disabled) { background: var(--teal); color: #fff; transform: translateY(-2px); }
+    .slider-dots button:hover { background: rgba(21,134,151,.5); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .reveal-x { opacity: 1 !important; transform: none !important; transition: none; }
+    [data-parallax] { transform: none !important; }
+    .card, .person, .btn, .person .ph img, .card img { transition: none !important; }
+    /* Our Purpose: no curtain animation — reveal text immediately. */
+    .statement .curtain { display: none; }
+    .statement .wrap { opacity: 1 !important; transform: none !important; transition: none; }
+    .slider-arrow { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ===== Reusable SVG icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.5 1.8 3 .2 1 2.9 2 2.3-1 2.9.3 3-2.6 1.6-1.4 2.7H9.9L7.3 20.8 4.7 19.2 3.7 16.2 1 14.9 3 12.6 2 9.7l2-2.3 1-2.9 3-.2z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.4-9.3-8.6C1 8 2.6 4.8 6 4.8c2 0 3.2 1.2 4 2.4.8-1.2 2-2.4 4-2.4 3.4 0 5 3.2 3.3 6.6C19 15.6 12 20 12 20z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 19C9 15 12 12 17 9"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="NAME home">
+      <img src="assets/logo-deer.svg" alt="" width="26" height="44" aria-hidden="true" />
+      <span class="name">NAME</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#treatments">Treatments</a>
+      <a href="#space">The Space</a>
+      <a href="#team">Practitioners</a>
+      <a href="#booking">Book</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#booking" class="btn">Book a Visit</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="ribbon" aria-hidden="true">
+    <svg data-parallax="0.18" viewBox="0 0 1200 600" preserveAspectRatio="none">
+      <!-- peach + orange waves span the full width (0 -> 1200) -->
+      <path fill="#FBB68E" d="M0 300 C250 180 400 420 650 300 S1050 180 1200 300 V600 H0 Z" opacity=".55"/>
+      <path fill="#FB7E33" d="M0 380 C260 280 440 500 700 380 S1040 280 1200 380 V600 H0 Z" opacity=".55"/>
+      <!-- pink wave: solid (no opacity) and filled right down to the bottom edge
+           so the beige background is fully covered beneath the hero wave line -->
+      <path fill="#F24E7D" d="M0 460 C280 380 460 560 720 460 S1060 380 1200 460 V600 H0 Z"/>
+      <!-- solid pink base guarantees no beige shows through below the wave -->
+      <rect x="0" y="520" width="1200" height="80" fill="#F24E7D"/>
+    </svg>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="reveal-x">
+      <p class="eyebrow">Pop-up spa · now in the neighbourhood</p>
+      <h1>NAME</h1>
+      <p class="tagline">Come back to the vitality you once knew. Honest, hands-on care from practitioners your community already trusts.</p>
+      <div class="meta">
+        <span class="chip"><svg aria-hidden="true" width="18" height="18"><use href="#i-badge"/></svg> Licensed &amp; insured</span>
+        <span class="chip"><svg aria-hidden="true" width="18" height="18"><use href="#i-heart"/></svg> Community-rooted</span>
+      </div>
+      <div class="cta-row">
+        <a href="#booking" class="btn">Book a Visit</a>
+        <a href="#treatments" class="btn ghost">See Treatments</a>
+      </div>
+    </div>
+    <img class="hero-logo reveal-x right" data-parallax="-0.08" src="assets/logo-deer.svg"
+         alt="NAME logo — a stylised deer formed from teal and olive geometric shapes" />
+  </div>
+</section>
+
+<!-- ===== Trust strip ===== -->
+<section class="trust" aria-label="Why you can trust NAME">
+  <div class="wrap">
+    <div class="t reveal">
+      <svg aria-hidden="true"><use href="#i-badge"/></svg>
+      <div><h3>Licensed, trained practitioners</h3><p>Every therapist holds current credentials and a proven record of safe, attentive care.</p></div>
+    </div>
+    <div class="t reveal">
+      <svg aria-hidden="true"><use href="#i-heart"/></svg>
+      <div><h3>Known in the community</h3><p>Our team has worked here for years. We're neighbours first — not strangers passing through.</p></div>
+    </div>
+    <div class="t reveal">
+      <svg aria-hidden="true"><use href="#i-leaf"/></svg>
+      <div><h3>Care you can feel</h3><p>Unhurried sessions, clear communication, and a calm space designed around how you want to feel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Statement / Our Purpose (animated curtain reveal, once per load) ===== -->
+<section class="statement pad" id="purpose" aria-label="Our purpose">
+  <div class="curtain" aria-hidden="true"><span class="left"></span><span class="right"></span></div>
+  <div class="wrap">
+    <p class="eyebrow">Our purpose</p>
+    <p class="lead">NAME exists to help you <strong>return</strong> — to the energy, ease and sense of self you may have <strong>forgotten</strong>.</p>
+  </div>
+</section>
+
+<!-- ===== Treatments: horizontal scroller ===== -->
+<section class="pad" id="treatments">
+  <div class="wrap">
+    <div class="rail-head">
+      <div class="reveal-x">
+        <p class="eyebrow">What we offer</p>
+        <h2>treatments</h2>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <div class="rail-wrap">
+        <ul class="rail" id="treatments-rail" role="list" aria-label="Treatments carousel">
+          <li class="card">
+        <img loading="lazy" data-parallax="0.06" alt="Warm towels and oils laid out for a restorative massage"
+             src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=80&auto=format&fit=crop"
+             onerror="this.remove()" />
+        <span class="tag">Bodywork</span>
+        <h3>Restorative Massage</h3>
+        <p>Unhurried, pressure tailored to you — to release what the week left behind.</p>
+      </li>
+      <li class="card">
+        <img loading="lazy" data-parallax="0.06" alt="Facial treatment with natural skincare products"
+             src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=80&auto=format&fit=crop"
+             onerror="this.remove()" />
+        <span class="tag">Skin</span>
+        <h3>Signature Facial</h3>
+        <p>A considered, skin-first ritual using gentle, results-led products.</p>
+      </li>
+      <li class="card">
+        <img loading="lazy" data-parallax="0.06" alt="Candles and calming spa setting for a relaxation session"
+             src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=900&q=80&auto=format&fit=crop"
+             onerror="this.remove()" />
+        <span class="tag">Reset</span>
+        <h3>Deep Relaxation</h3>
+        <p>Breath, warmth and quiet — a guided hour to let your system settle.</p>
+      </li>
+      <li class="card">
+        <img loading="lazy" data-parallax="0.06" alt="Hands applying treatment during a wellness session"
+             src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=900&q=80&auto=format&fit=crop"
+             onerror="this.remove()" />
+        <span class="tag">Recovery</span>
+        <h3>Mobility &amp; Recovery</h3>
+        <p>Targeted hands-on work to help you move — and feel — like yourself again.</p>
+      </li>
+      <li class="card">
+        <img loading="lazy" data-parallax="0.06" alt="Herbal tea and wellness consultation setting"
+             src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=900&q=80&auto=format&fit=crop"
+             onerror="this.remove()" />
+            <span class="tag">Guidance</span>
+            <h3>Wellness Consult</h3>
+            <p>A calm, honest conversation to map a plan that actually fits your life.</p>
+          </li>
+        </ul>
+      </div>
+      <!-- Slider controls: prev/next arrows + dots -->
+      <div class="slider-controls">
+        <button type="button" class="slider-arrow" id="rail-prev" aria-label="Previous treatment" aria-controls="treatments-rail">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="slider-dots" id="rail-dots" role="tablist" aria-label="Choose treatment slide"></div>
+        <button type="button" class="slider-arrow" id="rail-next" aria-label="Next treatment" aria-controls="treatments-rail">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== The Space (full-width parallax banner) ===== -->
+<section class="space" id="space">
+  <div class="space-media reveal">
+    <img data-parallax="0.14" alt="Inside the NAME pop-up spa — a warm, light-filled treatment space with natural textures"
+         src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600&q=80&auto=format&fit=crop"
+         onerror="this.closest('.space-media').style.background='var(--teal)';this.remove()" />
+    <div class="inner">
+      <p class="eyebrow" style="color:var(--peach)">The space</p>
+      <h2>a calm room, built for you</h2>
+      <p>We shaped the pop-up to feel like somewhere you already belong — soft light, warm materials, and room to breathe. Step in, slow down, and let the noise fall away.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Practitioners ===== -->
+<section class="pad" id="team">
+  <div class="wrap">
+    <div class="reveal-x" style="margin-bottom:1.6rem">
+      <p class="eyebrow">The people</p>
+      <h2 style="font-size:clamp(2rem,7vw,3.4rem);color:var(--teal)">practitioners</h2>
+      <p style="max-width:52ch;margin-top:.6rem">Licensed, experienced and genuinely from here. You're in steady, well-trained hands. <em>(Names below are placeholders for example purposes.)</em></p>
+    </div>
+    <div class="panel reveal">
+    <div class="team-grid">
+      <article class="person reveal">
+        <div class="ph"><img loading="lazy" alt="Placeholder portrait of an example NAME massage therapist" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=700&q=80&auto=format&fit=crop" onerror="this.remove()" /></div>
+        <div class="body">
+          <p class="role">Lead Massage Therapist</p>
+          <h3>Jane Doe</h3>
+          <p>Fifteen years of clinical bodywork, with a steady, reassuring touch and a focus on long-term recovery.</p>
+          <div class="creds"><span>Licensed LMT</span><span>Sports &amp; clinical</span><span>First-aid trained</span></div>
+        </div>
+      </article>
+      <article class="person reveal">
+        <div class="ph"><img loading="lazy" alt="Placeholder portrait of an example NAME skin therapist" src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=700&q=80&auto=format&fit=crop" onerror="this.remove()" /></div>
+        <div class="body">
+          <p class="role">Skin &amp; Facial Specialist</p>
+          <h3>John Doe</h3>
+          <p>Certified esthetician known for honest advice and gentle, evidence-led routines that respect your skin.</p>
+          <div class="creds"><span>Certified esthetician</span><span>Sensitive-skin care</span></div>
+        </div>
+      </article>
+      <article class="person reveal">
+        <div class="ph"><img loading="lazy" alt="Placeholder portrait of an example NAME wellness practitioner" src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=80&auto=format&fit=crop" onerror="this.remove()" /></div>
+        <div class="body">
+          <p class="role">Wellness &amp; Mobility</p>
+          <h3>Jane Doe</h3>
+          <p>Accredited therapist with a proven record in recovery work — clear plans, no pressure, real progress.</p>
+          <div class="creds"><span>Accredited</span><span>Mobility coach</span><span>DBS checked</span></div>
+        </div>
+      </article>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Booking CTA ===== -->
+<section class="booking pad" id="booking">
+  <div class="ribbon" aria-hidden="true">
+    <svg data-parallax="0.12" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" style="top:-20%">
+      <path fill="#F7DCBA" opacity=".25" d="M0 200 C260 120 420 300 680 200 S1060 120 1200 200 V420 H0 Z"/>
+      <path fill="#F24E7D" opacity=".30" d="M0 260 C260 180 420 360 680 260 S1060 180 1200 260 V420 H0 Z"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow" style="color:#fff;opacity:.9">Limited pop-up run</p>
+    <h2>book your visit</h2>
+    <p>Spaces are limited while we're in the neighbourhood. Reserve a session and let's help you feel like you again.</p>
+    <a href="#" class="btn">Reserve a Session</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap footer-top">
+    <div>
+      <img class="flogo" src="assets/logo-deer.svg" alt="NAME" />
+      <p style="max-width:40ch">A pop-up spa made to serve the community — and to help you return to the vitality you once knew.</p>
+    </div>
+    <div class="foot-col">
+      <p class="label">Explore</p>
+      <nav aria-label="Footer">
+        <a href="#treatments">Treatments</a>
+        <a href="#space">The Space</a>
+        <a href="#team">Practitioners</a>
+        <a href="#booking">Book a Visit</a>
+      </nav>
+    </div>
+    <div class="foot-col">
+      <p class="label">Visit the pop-up</p>
+      <address>
+        <span>The Old Market Hall</span>
+        <span>Community Square</span>
+        <span>Open Wed–Sun · 9am–7pm</span>
+        <a href="tel:+440000000000">Call to book</a>
+        <a href="mailto:hello@name.spa">hello@name.spa</a>
+      </address>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 NAME Pop-Up Spa. All rights reserved.</span>
+    <span>Licensed &amp; insured practitioners · Accessibility-first design</span>
+  </div>
+</footer>
+
+<script>
+  // ===== Reveal on scroll (vertical + horizontal) =====
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-x').forEach(el => io.observe(el));
+
+  // ===== Parallax (disabled under reduced-motion) =====
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = Array.from(document.querySelectorAll('[data-parallax]'));
+  let ticking = false;
+  function frame() {
+    if (!reduce) {
+      const vh = window.innerHeight;
+      for (const el of items) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) continue;
+        const speed = parseFloat(el.dataset.parallax) || 0.1;
+        const centre = r.top + r.height / 2;
+        const offset = (centre - vh / 2) * speed;
+        el.style.transform = 'translate3d(0,' + (-offset).toFixed(1) + 'px,0)';
+      }
+    }
+    ticking = false;
+  }
+  function tick() { if (!ticking) { requestAnimationFrame(frame); ticking = true; } }
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick, { passive: true });
+  frame();
+
+  // ===== "Our Purpose" curtain reveal — opens ONCE per page load =====
+  (function () {
+    const section = document.getElementById('purpose');
+    if (!section) return;
+    let opened = false;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      section.classList.add('purpose-open');
+    };
+    if (reduce) { open(); return; } // reduced-motion: show immediately
+    const po = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { open(); po.disconnect(); } // disconnect => fires only once
+      });
+    }, { threshold: 0.35 });
+    po.observe(section);
+  })();
+
+  // ===== Treatments slider: dots + prev/next arrows synced to scroll =====
+  (function () {
+    const rail = document.getElementById('treatments-rail');
+    const dotsWrap = document.getElementById('rail-dots');
+    const prev = document.getElementById('rail-prev');
+    const next = document.getElementById('rail-next');
+    if (!rail || !dotsWrap || !prev || !next) return;
+
+    const slides = Array.from(rail.children);
+    let current = 0;
+
+    // Build a dot per slide
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Go to treatment ' + (i + 1));
+      if (i === 0) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(b);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    const maxScroll = () => rail.scrollWidth - rail.clientWidth;
+    const atStart = () => rail.scrollLeft <= 1;
+    const atEnd = () => rail.scrollLeft >= maxScroll() - 1;
+
+    function goTo(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      const target = slides[i];
+      // Desired position puts slide i at the left edge, but never past the
+      // furthest the rail can actually scroll (otherwise the tail slides
+      // can never align and the control gets wedged).
+      const desired = target.offsetLeft - rail.offsetLeft;
+      const left = Math.min(desired, maxScroll());
+      rail.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
+      setActive(i); // reflect intent immediately; scroll handler will confirm
+    }
+
+    function setActive(i) {
+      current = i;
+      dots.forEach((d, di) => {
+        if (di === i) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      prev.disabled = atStart();
+      next.disabled = atEnd();
+    }
+
+    // Which slide is showing? Snap to the true ends when the rail is clamped,
+    // otherwise pick the slide nearest the left edge of the viewport.
+    function updateFromScroll() {
+      let idx;
+      if (atEnd()) {
+        idx = slides.length - 1;        // clamped at far right => last slide
+      } else if (atStart()) {
+        idx = 0;
+      } else {
+        const pos = rail.scrollLeft;
+        let best = 0, bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const leftEdge = s.offsetLeft - rail.offsetLeft;
+          const d = Math.abs(leftEdge - pos);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        idx = best;
+      }
+      setActive(idx);
+    }
+
+    // Stepping: use the actual scroll position so a clamped end still advances
+    // visually by one card instead of jumping to an unreachable target.
+    function step(dir) {
+      if (dir > 0 && atEnd()) return;
+      if (dir < 0 && atStart()) return;
+      goTo(current + dir);
+    }
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+
+    let rafQ = false;
+    rail.addEventListener('scroll', () => {
+      if (rafQ) return; rafQ = true;
+      requestAnimationFrame(() => { updateFromScroll(); rafQ = false; });
+    }, { passive: true });
+    window.addEventListener('resize', updateFromScroll, { passive: true });
+
+    // init
+    updateFromScroll();
+  })();
+</script>
+</body>
+</html>
