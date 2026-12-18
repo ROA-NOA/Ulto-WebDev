@@ -8,14 +8,14 @@ Each folder below is a standalone, responsive static site (HTML/CSS/JS). Open th
 
 | Concept | Live site | Folder | Notes |
 | --- | --- | --- | --- |
-| **DEERSPA** | [View](https://roa-noa.github.io/Ulto-WebDev/DEERSPA/) | [`DEERSPA/`](./DEERSPA/) | Pop-up spa; deer mark, teal/sand palette, stone-tile ground, Major Mono + Mona Sans. Curtain reveal, carousel slider, full-width parallax banner. |
 | **KHWAN** | [View](https://roa-noa.github.io/Ulto-WebDev/KHWAN/) | [`KHWAN/`](./KHWAN/) | Northern Thai *khwan* — "return to yourself." Loading screen, parallax, woven brand, SÓ-style layout. |
-| **Mockup 4 — SÓ** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%204/) | [`MOCKUP 4/`](./MOCKUP%204/) | Dundas St. pop-up; painterly Kensington + Little Portugal feel. |
-| **Mockup 5 — Liquid Bloom** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%205/) | [`MOCKUP 5/`](./MOCKUP%205/) | Downtown Toronto spa; loading screen + offering cards. |
+| **DEERSPA** | [View](https://roa-noa.github.io/Ulto-WebDev/DEERSPA/) | [`DEERSPA/`](./DEERSPA/) | Pop-up spa; deer mark, teal/sand palette, stone-tile ground, Major Mono + Mona Sans. Curtain reveal, carousel slider, full-width parallax banner. |
+| **Mockup 1 — TUSK** | [View](https://roa-noa.github.io/Ulto-WebDev/Mockup%201/) | [`Mockup 1/`](./Mockup%201/) | Northern Thai wellness; warm browns & tapestry. |
+| **Mockup 2 — Bloom** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%202/) | [`MOCKUP 2/`](./MOCKUP%202/) | Retro-botanical pop-up with a rotating-flower hero. |
 | **Mockup 3 — One Foot** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%203/) | [`MOCKUP 3/`](./MOCKUP%203/) | Bright flat Kensington palette, community theme. |
 | **Mockup 3b — One Foot (night)** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%203b/) | [`MOCKUP 3b/`](./MOCKUP%203b/) | Evening-sky variant with painterly colour splashes. |
-| **Mockup 2 — Bloom** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%202/) | [`MOCKUP 2/`](./MOCKUP%202/) | Retro-botanical pop-up with a rotating-flower hero. |
-| **Mockup 1 — TUSK** | [View](https://roa-noa.github.io/Ulto-WebDev/Mockup%201/) | [`Mockup 1/`](./Mockup%201/) | Northern Thai wellness; warm browns & tapestry. |
+| **Mockup 4 — SÓ** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%204/) | [`MOCKUP 4/`](./MOCKUP%204/) | Dundas St. pop-up; painterly Kensington + Little Portugal feel. |
+| **Mockup 5 — Liquid Bloom** | [View](https://roa-noa.github.io/Ulto-WebDev/MOCKUP%205/) | [`MOCKUP 5/`](./MOCKUP%205/) | Downtown Toronto spa; loading screen + offering cards. |
 | **Template** | [View](https://roa-noa.github.io/Ulto-WebDev/Template/) | [`Template/`](./Template/) | Base greyscale wireframe layout. |
 
 ## The vibe behind each site
